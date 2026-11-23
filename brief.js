@@ -32,6 +32,8 @@ function brName(s) {
 }
 // Teacher-facing steps read better for a client without “Invite everyone to…”.
 const brStep = s => String(s || '').trim().replace(/^(?:Invite|Ask|Encourage|Get) (?:everyone|each person|students|the group|the class|people|participants|the children|children|each student|them) to (\S)/i, (m, c) => c.toUpperCase());
+// Preparation the teacher does beforehand isn’t part of the client’s run-through (anything to bring is in the materials).
+const BR_PREP = /^(Before (the )?(class|session|lesson)|(A|One) (week|day|few days) (ahead|before)|The day before|Ahead of (the )?(class|session)|In advance|Beforehand)\b/i;
 function brMat(list, dflt) {
   const seen = new Set(), out = [];
   (list || []).forEach(raw => {
@@ -110,7 +112,7 @@ function briefFromActivity(a) {
   return Object.assign({
     kind: 'activity', to: '', lead: 'Here’s a quick look at an art activity we’ll be doing together, so you know what to expect and what to have ready.',
     title: a.n, when: '', where: '', meta: `About ${fmtMins(a.mins)}`, intro: `${a.sum} ${brFirst(a.purpose)}`,
-    runHead: 'What we’ll do', rowsKind: 'steps', rows: a.steps.map(t => ({ m: '', h: '', t: brStep(t) })), matHead: 'Please bring', mat: brMat(a.mat, S.prefs.briefMat || 'me'),
+    runHead: 'What we’ll do', rowsKind: 'steps', rows: a.steps.filter(t => !BR_PREP.test(t)).map(t => ({ m: '', h: '', t: brStep(t) })), matHead: 'Please bring', mat: brMat(a.mat, S.prefs.briefMat || 'me'),
     notes: brNotes({ mess: a.mess, text, therapy: true, mins: a.mins, care: a.care }), extra: '',
   }, brSign());
 }

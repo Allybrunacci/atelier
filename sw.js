@@ -1,6 +1,6 @@
 /* Atelier — offline support. Network first so updates show straight away; the cache is the fallback.
    Only touches its own caches and its own folder, so other apps on the same site are unaffected. */
-const CACHE = 'atelier-v4';
+const CACHE = 'atelier-v5';
 const SHELL = [
   './', './index.html', './app.css', './core.js', './sched.js', './db.js', './deco.js', './illus.js', './illus2.js', './techniques.js', './techniques2.js',
   './therapy.js', './therapy2.js', './therapy3.js', './therapy4.js', './therapy5.js', './therapy6.js', './therapy7.js', './therapy8.js', './therapy9.js',
