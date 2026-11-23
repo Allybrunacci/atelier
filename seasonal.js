@@ -120,7 +120,7 @@ function planIdea(x, from) {
   pickSession({
     title: `Plan “${esc(x.t)}” for…`, onPick: o => {
       const s = sessionOf(o, true), before = { plan: s.plan, topic: s.topic, tech: (s.tech || []).slice() };
-      s.plan = x.parts ? { kind: 'workshop', from, t: x.t, aim: x.sum, tech: x.tech || [], parts: x.parts } : { kind: 'season', from, t: x.t, aim: x.sum, tech: x.tech || [], warm: x.warm, demo: x.demo, practice: x.practice, make: x.make, share: x.share, age: SEASON_AGE[x.ages[0]] || 'adult' };
+      s.plan = x.parts ? { kind: 'workshop', from, t: x.t, aim: x.sum, tech: x.tech || [], parts: x.parts, mat: x.mat || [] } : { kind: 'season', from, t: x.t, aim: x.sum, tech: x.tech || [], warm: x.warm, demo: x.demo, practice: x.practice, make: x.make, share: x.share, age: SEASON_AGE[x.ages[0]] || 'adult', mat: x.mat || [] };
       s.topic = x.t;
       s.tech = [...new Set((s.tech || []).concat(x.tech || []))];
       save();
@@ -148,16 +148,17 @@ VIEWS.workshop = {
       <div class="card flat plan-card" style="--c:var(--il-sky);margin-top:16px"><ul class="run">${w.parts.map(p => `<li><b>${p[0]} min</b><span><em>${esc(p[1])}</em>${esc(p[2])}</span></li>`).join('')}</ul></div>
       <div class="doc"><h3>You’ll need</h3><ul>${w.mat.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>
       ${(w.tech || []).filter(t => TECH_BY[t]).length ? `<div class="chips">${w.tech.filter(t => TECH_BY[t]).map(t => `<a class="chip" href="#/technique/${t}">${esc(TECH_BY[t].n)}</a>`).join('')}</div>` : ''}
-      <div class="btn-row" style="margin-top:20px"><button type="button" class="btn primary" data-act="oneoff">${icon('plus')} Make it a one-off class</button><button type="button" class="btn soft" data-act="plan">Add to a class</button></div>`;
+      <div class="btn-row" style="margin-top:20px"><button type="button" class="btn primary" data-act="oneoff">${icon('plus')} Make it a one-off class</button><button type="button" class="btn soft" data-act="plan">Add to a class</button><button type="button" class="btn soft" data-act="brief">${icon('share')} Client summary</button></div>`;
   },
   act: {
+    brief: () => { const w = HOLIDAY_WORKSHOPS.find(x => x.id === UI.param); if (w) openWorkshopBrief(w); },
     plan: () => { const w = HOLIDAY_WORKSHOPS.find(x => x.id === UI.param); if (w) planIdea(w, 'Holiday workshop'); },
     oneoff: () => {
       const w = HOLIDAY_WORKSHOPS.find(x => x.id === UI.param), hol = nextHolidays();
       if (!w) return;
       openClassEditor(null, {
         open: true, date: hol && hol.start > today() ? hol.start : today(), preset: { name: w.t, kind: 'group', mins: w.mins, rep: { type: 'once' } },
-        then: c => { const o = nextOcc(c); if (!o) return; const s = sessionOf(o, true); s.plan = { kind: 'workshop', from: 'Holiday workshop', t: w.t, aim: w.sum, tech: w.tech || [], parts: w.parts }; s.topic = w.t; s.tech = (w.tech || []).slice(); save(); },
+        then: c => { const o = nextOcc(c); if (!o) return; const s = sessionOf(o, true); s.plan = { kind: 'workshop', from: 'Holiday workshop', t: w.t, aim: w.sum, tech: w.tech || [], parts: w.parts, mat: w.mat || [] }; s.topic = w.t; s.tech = (w.tech || []).slice(); save(); },
       });
     },
   },

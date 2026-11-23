@@ -30,6 +30,11 @@ VIEWS.today = {
       h += `<div class="card flat"><p style="margin:0">No classes today.${nx ? ` Next: <b>${esc(nx.c.name)}</b>, ${relDay(nx.date).toLowerCase() === 'tomorrow' ? 'tomorrow' : fmtDate(nx.date, { long: true })} at ${fmtTime(nx.time)}.` : ''}</p></div>`;
     }
     const soon = occurrences(addDays(t, 1), addDays(t, 6));
+    const due = typeof briefsDue === 'function' ? briefsDue(t) : [];
+    if (due.length) {
+      h += `<div class="sec"><h2>Summaries to send</h2></div><p class="fine" style="margin-top:-6px">These classes usually get a summary before they start.</p>
+        <div class="list">${due.map(o => `<button type="button" class="lrow" data-act="brief" data-key="${esc(o.key)}"><span class="sw" style="--c:${o.c.color}"></span><span class="t"><b>${esc(o.c.name)}</b><small>${relDay(o.date)} · ${fmtTime(o.time)}${o.s && o.s.topic ? ` · ${esc(o.s.topic)}` : ''}</small></span>${icon('share', 'go')}</button>`).join('')}</div>`;
+    }
     if (soon.length) h += `<div class="sec"><h2>Coming up</h2></div>${dayGroups(soon.slice(0, 8))}`;
 
     const lastBk = S.prefs.backupAt || 0, stuff = Object.keys(S.photos).length + Object.keys(S.sessions).length;
@@ -44,7 +49,7 @@ VIEWS.today = {
     if (recent.length) h += `<div class="sec"><h2>Recent photos</h2><a class="link" href="#/photos">All photos</a></div><div class="thumbs">${recent.map(id => photoTile(id, { href: `#/photo/${id}`, cap: '' })).join('')}</div>`;
     return h;
   },
-  act: Object.assign({}, SESS_ACTS, { add: () => openClassEditor(null, { open: true }), nsw: () => { addNswTerms(); render(); }, spend: () => openExpense() }),
+  act: Object.assign({}, SESS_ACTS, { add: () => openClassEditor(null, { open: true }), nsw: () => { addNswTerms(); render(); }, spend: () => openExpense(), brief: a => openSessionBrief(a.dataset.key, { onClose: render }) }),
 };
 function welcome() {
   return `<div class="welcome-dot">${dotArt('happy', 'bob', { wave: true, brush: true })}<p class="bubble">Hello! I’m Dot. Let’s get your classes in.</p></div>

@@ -1,7 +1,7 @@
 /* Atelier — core: helpers, dates (weeks start on Monday), saved data, screens, sheets and messages */
 'use strict';
 
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

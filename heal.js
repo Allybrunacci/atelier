@@ -231,10 +231,10 @@ VIEWS.activity = {
       ${a.care ? `<div class="callout care" style="margin-top:16px">${icon('heart')}<div><p><b>Take care.</b> ${esc(a.care)}</p></div></div>` : ''}
       <div class="callout" style="margin-top:12px">${icon('info')}<p>${CARE_DEFAULT}</p></div></div>
       ${used.length ? `<div class="sec"><h2>Used with</h2></div><div class="list">${used.slice(0, 8).map(o => `<button type="button" class="lrow" data-act="open" data-key="${esc(o.key)}"><span class="sw" style="--c:${o.c.color}"></span><span class="t"><b>${esc(o.c.name)}</b><small>${fmtDate(o.date, { long: true })}</small></span>${icon('chev-r', 'go')}</button>`).join('')}</div>` : ''}
-      <div class="btn-row" style="margin-top:24px"><button type="button" class="btn primary" data-act="add">${icon('plus')} Add to a class</button><a class="btn soft" href="#/tplan/${a.id}">${icon('plan')} Plan a session with it</a></div>
+      <div class="btn-row" style="margin-top:24px"><button type="button" class="btn primary" data-act="add">${icon('plus')} Add to a class</button><a class="btn soft" href="#/tplan/${a.id}">${icon('plan')} Plan a session with it</a><button type="button" class="btn soft" data-act="brief">${icon('share')} Client summary</button></div>
       <div class="btn-row" style="justify-content:space-between">${prev ? `<a class="btn ghost" href="#/activity/${prev.id}">${icon('chev-l')} ${esc(prev.n)}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/activity/${next.id}">${esc(next.n)} ${icon('chev-r')}</a>` : ''}</div>`;
   },
-  act: { fav: a => toggleFav(a.dataset.k), add: () => addToClass('a:' + UI.param), open: a => openSession(a.dataset.key) },
+  act: { fav: a => toggleFav(a.dataset.k), add: () => addToClass('a:' + UI.param), open: a => openSession(a.dataset.key), brief: () => { const a = THERAPY_BY[UI.param]; if (a) openActivityBrief(a); } },
 };
 
 /* ---------- a wellbeing session: check in, warm up, make, reflect, close ---------- */
@@ -287,12 +287,13 @@ VIEWS.tplan = {
       <div class="card plan-card" style="--c:var(--accent);margin-top:12px"><p class="kicker" style="margin:0">Your session · ${fmtMins(TPL.mins)}</p>
         <h3 style="margin:4px 0 2px"><a class="h-link" href="#/activity/${act.id}">${esc(act.n)}</a></h3><p class="fine" style="margin:0 0 4px">${esc(th.n)} · ${fmtMins(act.mins)} · ${esc(act.who)}</p>
         ${runList(p, TPL.mins)}</div>
-      <div class="btn-row"><button type="button" class="btn" data-act="shuffle">${icon('shuffle')} Shuffle</button><button type="button" class="btn" data-act="pick">${icon('list')} Choose the activity</button></div>
+      <div class="btn-row"><button type="button" class="btn" data-act="shuffle">${icon('shuffle')} Shuffle</button><button type="button" class="btn" data-act="pick">${icon('list')} Choose the activity</button><button type="button" class="btn" data-act="brief">${icon('share')} Client summary</button></div>
       <div class="btn-row"><button type="button" class="btn primary grow" data-act="use">${icon('plus')} Add to a class</button></div>`;
   },
   act: {
     th: a => { TPL.th = a.dataset.v; TPL.act = ''; TPL.fixed = false; render(); },
     shuffle: () => { TPL.n++; if (!TPL.fixed) TPL.act = ''; render(); },
+    brief: () => { const act = tplActivity(); openPlanBrief(act, wellbeingPlan(act, { n: TPL.n, mins: TPL.mins }), TPL.mins); },
     pick: () => {
       const as = THERAPY.filter(a => a.th === TPL.th && a.ages.includes(TPL.age));
       const sh = openSheet(`${sheetHead('Choose the activity', esc(THEME_BY[TPL.th].n))}<div class="list">${(as.length ? as : THERAPY.filter(a => a.th === TPL.th)).map(a => `<button type="button" class="lrow" data-act="choose" data-id="${a.id}"><span class="t"><b>${esc(a.n)}</b><small>${fmtMins(a.mins)} · ${esc(a.sum)}</small></span>${icon('chev-r', 'go')}</button>`).join('')}</div>`,
@@ -347,10 +348,10 @@ VIEWS.program = {
       <ol class="weeks tint-${th.c}">${p.weeks.map((w, i) => { const a = THERAPY_BY[w.a]; return `<li><span class="wno" aria-hidden="true">wk<b>${i + 1}</b></span><div><p class="wt" style="margin:0"><span class="vh">Week ${i + 1}: </span>${esc(w.t)}</p>
         ${a ? `<a class="wa" href="#/activity/${a.id}">${icon(themeOf(a).icon, 'sm')} ${esc(a.n)}</a>` : ''}<p class="wd">${esc(w.why)}</p>
         <details class="more"><summary>${icon('chev-d')} Opening and closing</summary><p class="fine" style="margin:0 0 6px"><b>Check-in:</b> ${esc(w.open)}</p><p class="fine" style="margin:0"><b>Close:</b> ${esc(w.close)}</p></details></div></li>`; }).join('')}</ol>
-      <div class="btn-row" style="margin-top:20px"><button type="button" class="btn primary grow" data-act="use">${icon('plus')} Use with a class</button></div>
+      <div class="btn-row" style="margin-top:20px"><button type="button" class="btn primary grow" data-act="use">${icon('plus')} Use with a class</button><button type="button" class="btn soft" data-act="brief">${icon('share')} Client summary</button></div>
       <p class="fine" style="margin-top:12px">${icon('info', 'sm')} Adds week 1 to the class’s next session, week 2 to the one after, and so on. You can change or undo any of it.</p>`;
   },
-  act: { use: () => chooseClassForProgram(TPR_BY[UI.param]) },
+  act: { use: () => chooseClassForProgram(TPR_BY[UI.param]), brief: () => { const p = TPR_BY[UI.param]; if (p) openProgramBrief(p); } },
 };
 function chooseClassForProgram(p) {
   if (!p) return;

@@ -758,6 +758,28 @@ ul.fees .btn.sm { min-width: 76px; }
 .doc-amt { font: 600 32px/1.1 var(--serif); }
 .doc-pages { margin-top: 16px; display: grid; gap: 14px; }
 .doc-pages .doc-page { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--outline); box-shadow: 4px 4px 0 var(--pop); background: #fff; }
+
+/* client summaries */
+.b-sent { margin: 12px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.b-sent p { margin: 0; color: var(--ok-text); font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.b-sent.todo p { color: var(--ink-3); font-weight: 700; }
+.b-row { display: grid; gap: 8px; align-items: center; padding: 10px 0; border-top: 1.5px dashed var(--line-2); }
+.b-row.timed { grid-template-columns: 64px minmax(0, 1fr) 44px; }
+.b-row.weeks { grid-template-columns: minmax(0, 1fr) 44px; }
+.b-row.steps { grid-template-columns: 32px minmax(0, 1fr) 44px; align-items: start; }
+.b-row .b-t { grid-column: 1 / -1; }
+.b-row textarea.inp { min-height: 72px; }
+.b-row .b-m { text-align: center; padding-left: 6px; padding-right: 6px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.b-no { width: 32px; height: 32px; margin-top: 8px; border-radius: 50%; display: grid; place-items: center; background: var(--butter); border: 2px solid var(--outline); font-weight: 800; font-size: 14px; }
+.b-mat { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.b-who { min-width: 104px; justify-content: center; background: var(--mint-2); }
+.b-who.them { background: var(--butter); border-color: var(--outline); }
+.b-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 4px; }
+.sheet-foot .btn.b-pdf { flex: 0 0 auto; padding-left: 18px; padding-right: 18px; }
+.sheet-foot .btn.b-pdf + .btn { white-space: nowrap; }
+.b-msg { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--card); border: 2px solid var(--outline); border-radius: 20px 20px 20px 6px; padding: 14px 16px; font-size: 15px; line-height: 1.5; box-shadow: 4px 4px 0 var(--pop); }
+.brief-card { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brief-card p { flex: 1 1 180px; margin: 0; }
 .inv-items { display: grid; gap: 2px; }
 .inv-it { align-items: center; border-top: 1.5px dashed var(--line-2); }
 .inv-it > span { flex: 1; min-width: 0; }

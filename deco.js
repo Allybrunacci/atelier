@@ -91,6 +91,17 @@ const TART = {
   joy: () => `<path class="a-b a-o" d="${(() => { let d = ''; for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8, rr = i % 2 ? 26 : 34; d += `${i ? 'L' : 'M'}${r1(80 + Math.cos(a) * rr)} ${r1(56 + Math.sin(a) * rr)}`; } return `${d}Z`; })()}"/>${faceG(80, 54, 1.3)}<rect class="a-p a-o" x="24" y="22" width="9" height="9" rx="2" transform="rotate(20 28 26)"/><circle class="a-m a-o" cx="134" cy="88" r="6"/><circle class="a-s a-o" cx="30" cy="88" r="5"/><path class="a-l a-o" d="${sparkD(134, 26, 1)}"/><path class="a-thin" d="M118 96q4-6 8 0t8 0"/>`,
   hope: () => `<path d="M28 96a52 52 0 0 1 104 0" fill="none" stroke="var(--il-pink)" stroke-width="7" stroke-linecap="round"/><path d="M40 96a40 40 0 0 1 80 0" fill="none" stroke="var(--il-sun)" stroke-width="7" stroke-linecap="round"/><path d="M52 96a28 28 0 0 1 56 0" fill="none" stroke="var(--il-mint)" stroke-width="7" stroke-linecap="round"/><path class="a-e a-o" d="M66 84h28l-4 22h-20z"/><path class="a-thin" d="M80 84v-22"/>${leafG(80, 66, 16, -150)}${leafG(80, 62, 18, -30)}`,
   change: () => `<path class="a-l a-o" d="M40 98Q44 50 96 20Q108 40 92 62Q74 88 40 98Z"/><path class="a-thin" d="M40 98Q70 64 94 26M60 78l-10-6M70 66l-8-10M80 54l-4-10M68 72l14 2M78 60l14 0"/><path class="a-p a-o" d="M118 70q-14-14-4-20q10 0 4 20z"/><path class="a-b a-o" d="M118 70q14-14 4-20q-10 0-4 20z"/><path class="a-thin" d="M118 70v6M104 92q6-6 2-10t4-10" stroke-dasharray="2 5"/>`,
+  rest: () => `<path class="a-w a-o" d="${cloudD(98, 102, 0.85)}"/><path class="a-b a-o" d="M86 28.3A32 32 0 1 0 86 83.7A30 30 0 0 1 86 28.3Z"/>
+    <path class="a-thin" d="M46 50q4 4 8 0M47 63q4 3 8 0"/><ellipse cx="44" cy="58" rx="3.4" ry="2.2" fill="#FF8CB5" opacity=".8"/>
+    <path class="a-b a-o" d="${starD(118, 30, 8)}"/><path class="a-b a-o" d="${starD(136, 58, 5)}"/><path class="a-l a-o" d="${sparkD(24, 28, 0.8)}"/>
+    <path class="a-ink" d="M100 40h8l-8 8h8M114 22h5l-5 5h5"/>`,
+  kind: () => `${sunG(132, 24, 7)}<path class="a-p a-o" d="${heartD(80, 58, 2.6)}"/>${faceG(80, 44, 1.1)}
+    ${['M55 50q10 22 38 20', 'M105 50q-10 22-38 20'].map(d => `<path d="${d}" fill="none" stroke="var(--il-ink)" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--il-orange)" stroke-width="5" stroke-linecap="round"/>`).join('')}
+    <circle class="a-e a-o" cx="93" cy="70" r="5"/><circle class="a-e a-o" cx="67" cy="70" r="5"/><path class="a-l a-o" d="${sparkD(28, 34, 0.9)}"/><path class="a-b a-o" d="${sparkD(132, 84, 0.7)}"/>`,
+  story: () => `<g transform="rotate(-10 59 51)"><rect class="a-w a-o" x="34" y="22" width="50" height="58" rx="3"/><rect class="a-l" x="39" y="27" width="40" height="36"/><path class="a-p a-o" d="${heartD(59, 46, 0.9)}"/><path class="a-thin" d="M42 71h24"/></g>
+    <g transform="rotate(8 99 61)"><rect class="a-w a-o" x="72" y="30" width="54" height="62" rx="3"/><rect class="a-s" x="77" y="35" width="44" height="40"/><circle class="a-b a-o" cx="110" cy="45" r="5.5"/>
+    <path class="a-m a-o" d="M77 75v-12q14-12 26-4t18 2v14z"/><rect class="a-e a-o" x="86" y="58" width="12" height="10"/><path class="a-p a-o" d="M84 59l8-8 8 8z"/><path class="a-thin" d="M80 84h26"/>
+    <rect class="a-b" x="88" y="25" width="22" height="9" rx="1.5" opacity=".85"/></g><path class="a-l a-o" d="${sparkD(138, 26, 0.8)}"/>`,
   breathe: () => `<circle cx="80" cy="56" r="46" fill="none" stroke="var(--il-grape)" stroke-width="3" stroke-dasharray="6 7"/><circle cx="80" cy="56" r="34" class="a-s"/>${dotArt('calm', '', {}).replace(/^<svg[^>]*>/, '<g transform="translate(52 26) scale(.48)">').replace(/<\/svg>$/, '</g>')}`,
   draw: () => `${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<ellipse class="${i % 2 ? 'a-p' : 'a-b'} a-o" cx="80" cy="34" rx="7" ry="15" transform="rotate(${i * 45} 80 56)"/>`).join('')}<circle class="a-m a-o" cx="80" cy="56" r="9"/><path class="a-e a-o" d="M118 96l22-40l6 3l-22 40z"/><path class="a-dot" d="M118 96l1-8l5 3z"/>`,
   wheel: () => `${['a-p', 'a-e', 'a-b', 'a-m', 'a-s', 'a-l'].map((c, i) => { const a0 = (i * Math.PI) / 3 - Math.PI / 2, a1 = a0 + Math.PI / 3; return `<path class="${c} a-o" d="M80 56L${r1(80 + Math.cos(a0) * 46)} ${r1(56 + Math.sin(a0) * 46)}A46 46 0 0 1 ${r1(80 + Math.cos(a1) * 46)} ${r1(56 + Math.sin(a1) * 46)}Z"/>`; }).join('')}<circle class="a-w a-o" cx="80" cy="56" r="12"/>${faceG(80, 55, 0.6)}`,
@@ -230,6 +241,47 @@ const MOTIF_MORE = {
     p => `<path class="a-w a-o" d="M48 98V60q0-6 6-6h20q6 0 6 6v38z"/><rect class="${p[0]} a-o" x="54" y="42" width="20" height="13" rx="2"/><path class="${p[0]} a-o" d="M60 42l4-12 4 12z"/><rect class="${p[1]} a-o" x="52" y="68" width="24" height="18" rx="3"/>
       <circle class="${p[2]} a-o" cx="102" cy="86" r="10"/><circle class="${p[3]} a-o" cx="120" cy="66" r="8"/><circle class="${p[4]} a-o" cx="126" cy="94" r="7"/><circle class="a-w a-o" cx="104" cy="46" r="10"/><circle class="a-dot" cx="107" cy="49" r="4.5"/>`,
   ],
+  // A coil pot with a modelling tool.
+  clay: [
+    p => `<ellipse class="${p[0]} a-o" cx="74" cy="96" rx="27" ry="6"/>${[[86, 54], [76, 58], [66, 56], [56, 50]].map(([y, w]) => `<rect class="${p[0]} a-o" x="${74 - w / 2}" y="${y}" width="${w}" height="11" rx="5.5"/>`).join('')}
+      <path class="a-thin" d="M60 61q6 3 12 0M78 71q6 3 12 0M62 81q6 3 12 0" opacity=".7"/><circle class="${p[1]} a-o" cx="28" cy="94" r="9"/>
+      <g transform="translate(112 98) rotate(-62)"><rect class="a-wd a-o" x="0" y="-3.5" width="42" height="7" rx="3.5"/><ellipse class="a-wd a-o" cx="45" cy="0" rx="7" ry="4.5"/></g>`,
+  ],
+  // An embroidery hoop with a stitched flower, and a needle and thread.
+  textile: [
+    p => `<circle class="a-wd a-o" cx="68" cy="60" r="36"/><circle class="a-w a-o" cx="68" cy="60" r="30"/><rect class="a-wd a-o" x="62" y="18" width="12" height="9" rx="2"/>
+      ${flowerG(68, 52, 8, p[0])}<path d="M68 62v22" fill="none" stroke="var(--il-ink)" stroke-width="2" stroke-dasharray="4 3"/>${leafG(68, 76, 12, -30, 'a-g')}
+      <path d="M100 76q18 10 30-6" fill="none" stroke="var(${CLS_VAR[p[1]]})" stroke-width="3" stroke-linecap="round"/><path class="a-w a-o" d="M126 72l12-30 2.5 1-12 30z"/>`,
+  ],
+  // An ink roller and printed leaves.
+  print: [
+    p => `<rect class="${p[0]}" x="22" y="90" width="62" height="7" rx="3.5" opacity=".55"/><rect class="${p[0]} a-o" x="28" y="70" width="46" height="17" rx="8.5"/>
+      <path class="a-ink" d="M51 70V58l24-20"/><rect class="a-wd a-o" x="68" y="26" width="28" height="11" rx="5.5" transform="rotate(-38 82 31)"/>
+      ${leafG(100, 96, 32, -62, p[1])}${leafG(120, 98, 28, -104, p[2])}${leafG(134, 70, 20, -150, p[3])}`,
+  ],
+  // Torn paper, a cut-out heart and a glue stick.
+  collage: [
+    p => `<path class="${p[0]} a-o" d="M28 44l20-7 4 6 17-4 3 30-6 2 2 10-37 5z"/><path class="${p[1]} a-o" d="M70 50l30-9 6 34-8 2 2 9-26 4z"/><path class="${p[2]} a-o" d="${heartD(66, 68, 1.15)}"/>
+      <rect class="a-w a-o" x="116" y="44" width="16" height="46" rx="4"/><rect class="${p[3]} a-o" x="116" y="32" width="16" height="15" rx="3"/><path class="a-thin" d="M120 60h8M120 66h8"/>`,
+  ],
+  // A letter in an envelope with a heart seal.
+  words: [
+    p => `<rect class="a-w a-o" x="46" y="18" width="52" height="46" rx="2"/><path class="a-thin" d="M54 28h36M54 36h30M54 44h34"/><path class="a-w a-o" d="M34 48h76v44H34z"/><path class="a-thin" d="M34 48l38 26 38-26"/>
+      <path class="${p[0]} a-o" d="${heartD(72, 72, 0.75)}"/>${pencilG(120, 104, 34, -62, p[1])}`,
+  ],
+  // A twig with leaves, gumnuts and pebbles.
+  nature: [
+    p => `<path d="M22 86q40-18 88-8" fill="none" stroke="var(--il-ink)" stroke-width="8" stroke-linecap="round"/><path d="M22 86q40-18 88-8" fill="none" stroke="var(--il-wood)" stroke-width="4" stroke-linecap="round"/>
+      ${leafG(62, 76, 26, -64, 'a-g')}${leafG(86, 76, 22, -112, 'a-m')}${leafG(100, 78, 18, 24, 'a-g')}
+      ${[[118, 50], [134, 62]].map(([x, y]) => `<path class="a-wd a-o" d="M${x - 9} ${y}q0 15 9 15t9-15z"/><ellipse class="a-wd a-o" cx="${x}" cy="${y}" rx="9" ry="3.2"/><path class="a-thin" d="M${x} ${y - 3}v-6"/>`).join('')}
+      <ellipse class="${p[0]} a-o" cx="40" cy="100" rx="13" ry="6.5"/><ellipse class="${p[1]} a-o" cx="62" cy="102" rx="8.5" ry="5"/>`,
+  ],
+  // A ribbon twirling in a dance, with music.
+  move: [
+    p => `<path d="M34 92c10-56 46-60 50-30s-30 30-12 6 40-44 62-20" fill="none" stroke="var(--il-ink)" stroke-width="10" stroke-linecap="round"/><path d="M34 92c10-56 46-60 50-30s-30 30-12 6 40-44 62-20" fill="none" stroke="var(${CLS_VAR[p[0]]})" stroke-width="6" stroke-linecap="round"/>
+      <path d="M34 92l-10 14" fill="none" stroke="var(--il-ink)" stroke-width="6" stroke-linecap="round"/><path d="M34 92l-10 14" fill="none" stroke="var(--il-wood)" stroke-width="3" stroke-linecap="round"/>
+      <ellipse class="${p[1]} a-o" cx="116" cy="34" rx="6" ry="4.5" transform="rotate(-20 116 34)"/><path class="a-ink" d="M121 32V14l12 4"/>`,
+  ],
 };
 // A small symbol for each theme, tucked into a corner of the activity picture.
 const BADGES = {
@@ -244,6 +296,9 @@ const BADGES = {
   joy: () => `<path class="a-b a-o" d="${(() => { let d = ''; for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, rr = i % 2 ? 5 : 9; d += `${i ? 'L' : 'M'}${r1(Math.cos(a) * rr)} ${r1(Math.sin(a) * rr)}`; } return `${d}Z`; })()}"/>`,
   hope: () => '<path d="M-10 4a10 10 0 0 1 20 0" fill="none" stroke="var(--il-pink)" stroke-width="3.4"/><path d="M-6 4a6 6 0 0 1 12 0" fill="none" stroke="var(--il-sun)" stroke-width="3.4"/>',
   change: () => '<path class="a-l a-o" d="M-8 8Q-6 -6 8 -10Q10 -2 4 4Q-2 8 -8 8Z"/>',
+  rest: () => '<path class="a-b a-o" d="M4.5 -7.8A9 9 0 1 0 4.5 7.8A8.5 8.5 0 0 1 4.5 -7.8Z"/>',
+  kind: () => sunG(0, 0, 4.5),
+  story: c => `<g transform="rotate(-8)"><rect class="a-w a-o" x="-8" y="-9" width="16" height="18" rx="1.5"/><rect class="${c}" x="-5.5" y="-6.5" width="11" height="10"/></g>`,
 };
 const CLS_VAR = { 'a-p': '--il-pink', 'a-b': '--il-sun', 'a-m': '--il-mint', 'a-s': '--il-sky', 'a-l': '--il-grape', 'a-e': '--il-orange', 'a-g': '--il-lime' };
 function motifArt(media, seed, cls = '', theme = '') {

@@ -39,6 +39,12 @@ function openSession(key) {
       <div class="g-l">Techniques</div><div class="chips">${(s.tech || []).map(id => `<span class="chip" style="padding-right:4px"><a href="${techHref(id)}" style="color:inherit;text-decoration:none">${esc(techName(id))}</a><button type="button" class="icon-btn" style="width:36px;height:36px" data-act="untech" data-id="${esc(id)}" aria-label="Remove ${esc(techName(id))}">${icon('close', 'sm')}</button></span>`).join('')}${chip(`${icon('plus')} Add technique`, false, 'data-act="tech"')}</div>
       ${s.plan ? planCard(s.plan, o.mins, c.color) : `<p class="fine" style="margin-top:12px">Need an idea? <a href="#/plan">Plan a term</a> or browse <a href="#/techniques">techniques</a>.</p>`}`;
 
+    // a summary for the client, sent before the class
+    if (!o.cancelled) {
+      const sent = s.briefSent;
+      b += `<h3>Client summary</h3><div class="brief-card"><p class="fine">${sent ? `${icon('check', 'sm')} Sent ${fmtDate(sent.d, { long: true })}${sent.how === 'pdf' ? ' as a PDF' : ''}. Open it to check it or send an update.` : 'What we’ll do and what to have ready, to send before the class as a message or a PDF.'}</p><button type="button" class="btn soft" data-act="brief">${icon('share')} ${sent ? 'Open summary' : 'Make a summary'}</button></div>`;
+    }
+
     // references
     const refs = s.refs || [];
     b += `<h3>References</h3><div class="thumbs">${refs.map(id => {
@@ -157,6 +163,7 @@ function openSession(key) {
       toast(`${icon('trash')} Extra class removed`, { undo: () => { c.extra[d] = t; if (s) S.sessions[key] = s; save(); render(); } });
     },
     editclass: () => openClassEditor(o.c),
+    brief: () => openSessionBrief(key, { onClose: () => { redraw(); render(); }, onUndo: redraw }),
   });
   const sh = openSheet(tpl(), {
     label: `${o.c.name}, ${fmtDate(o.date, { long: true })}`, act,

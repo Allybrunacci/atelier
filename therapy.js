@@ -4,8 +4,10 @@
 // Display order. c = the theme's pastel (decoration only; names always appear in words too).
 const THEMES = [
   { id: 'calm', n: 'Calm and grounding', d: 'Slow, repetitive making to settle busy minds and bodies.', icon: 'leaf', c: 'mint' },
+  { id: 'rest', n: 'Rest and sleep', d: 'Quiet, cosy making for winding down, slowing the evening and making friends with rest.', icon: 'moon', c: 'lilac' },
   { id: 'worry', n: 'Worries and stress', d: 'Ways to put worries outside yourself, shrink them down and find some breathing room.', icon: 'cloud', c: 'sky' },
   { id: 'feel', n: 'Feelings', d: 'Gentle ways to notice, express and name feelings, without needing words.', icon: 'heart', c: 'pink' },
+  { id: 'kind', n: 'Kindness to myself', d: 'Self-compassion, a gentler inner voice, and caring for the body and mind you live with.', icon: 'sun', c: 'pink' },
   { id: 'self', n: 'Who I am', d: 'Identity, strengths and story, at whatever depth each person chooses.', icon: 'user', c: 'lilac' },
   { id: 'connect', n: 'Together', d: 'Shared art that builds belonging, kindness and laughter in a group.', icon: 'users', c: 'peach' },
   { id: 'mind', n: 'Mindful making', d: 'Careful looking and hands-on making that bring attention to the present.', icon: 'target', c: 'butter' },
@@ -14,6 +16,7 @@ const THEMES = [
   { id: 'joy', n: 'Play and joy', d: 'Playful, low-stakes making that loosens perfectionism and brings back the fun.', icon: 'smile', c: 'butter' },
   { id: 'hope', n: 'Strengths and hope', d: 'Calm places, goals and hopeful futures, and turning mistakes into something new.', icon: 'sparkle', c: 'lilac' },
   { id: 'change', n: 'Loss and change', d: 'Gentle making for goodbyes, grief, moving and other big changes, at each person’s own pace.', icon: 'feather', c: 'sky' },
+  { id: 'story', n: 'Memories and stories', d: 'Life stories, family stories and treasured memories, shared as much or as little as each person likes.', icon: 'book', c: 'butter' },
 ];
 const THEME_BY = Object.fromEntries(THEMES.map(t => [t.id, t]));
 const CHILD_SAFE = 'If anything a student shares suggests they may be unsafe, listen calmly, don’t investigate, and follow child-safety procedures (in NSW, the Child Protection Helpline is 13 21 11).';
