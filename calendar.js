@@ -20,16 +20,16 @@ VIEWS.calendar = {
         h += `<button type="button" class="${cls}" data-act="day" data-d="${d}" aria-label="${label}"${d === sel ? ' aria-current="date"' : ''}><span class="n">${+d.slice(8)}</span><span class="dots" aria-hidden="true">${os.slice(0, 4).map(o => `<i class="${o.cancelled ? 'x' : o.s && o.s.done ? 'done' : ''}" style="--c:${o.c.color}"></i>`).join('')}</span></button>`;
       }
       h += `</div><p class="legend"><span><i class="sw" style="--c:var(--ink-3);width:8px;height:8px"></i>Class</span><span><i class="sw" style="--c:var(--ink-3);width:6px;height:6px;box-shadow:0 0 0 1.5px var(--paper),0 0 0 3px var(--ink-3)"></i>Taught</span><span><i class="sw" style="width:8px;height:8px;background:none;box-shadow:inset 0 0 0 1.5px var(--ink-3)"></i>Cancelled</span>${S.terms.length ? '<span><u style="text-decoration:underline dotted;text-underline-offset:3px">12</u> School holidays</span>' : ''}</p>`;
-      const os = occurrences(sel, sel, null, true), term = termOf(sel);
+      const os = occurrences(sel, sel, null, true, true), term = termOf(sel);
       h += `<div class="sec"><h2>${relDay(sel) === fmtDate(sel) ? fmtDate(sel, { long: true }) : `${relDay(sel)}, ${fmtDate(sel, { long: true, noDay: true })}`}</h2></div>`;
       if (S.terms.length) h += `<p class="fine" style="margin-top:-6px">${term ? esc(term.name) : 'School holidays'}</p>`;
       h += os.length ? os.map(o => sessRow(o)).join('') : '<p class="fine">No classes this day.</p>';
-      h += `<div class="btn-row"><button type="button" class="btn sm" data-act="addday">${icon('plus', 'sm')} Add a class on this day</button></div>`;
+      h += `<div class="btn-row"><button type="button" class="btn sm" data-act="addday">${icon('plus', 'sm')} Add a class on this day</button>${liveClasses().length ? `<button type="button" class="btn sm" data-act="pausecls">${icon('pause', 'sm')} Pause classes</button>` : ''}</div>`;
     } else {
       const mon = mondayOf(sel), sum7 = weekSummary(mon);
       h += `<div class="cal-top"><button type="button" class="icon-btn" data-act="wk" data-v="-7" aria-label="Previous week">${icon('chev-l')}</button><h2>${fmtWeek(mon)}</h2>${mon !== mondayOf(t) ? '<button type="button" class="btn sm ghost" data-act="today">This week</button>' : ''}<button type="button" class="icon-btn" data-act="wk" data-v="7" aria-label="Next week">${icon('chev-r')}</button></div>`;
       h += `<a class="card tap" href="#/earnings/${mon}" style="margin-bottom:8px"><span class="row"><span class="grow"><b>${money(sum7.earned)}</b> earned${sum7.aheadAmt ? ` · ${money(sum7.aheadAmt)} to come` : ''}${sum7.missed.length ? ` · <span style="color:var(--warn)">${sum7.missed.length} not ticked</span>` : ''}</span>${icon('chev-r', 'go')}</span></a>`;
-      const all = occurrences(mon, addDays(mon, 6), null, true);
+      const all = occurrences(mon, addDays(mon, 6), null, true, true);
       for (let i = 0; i < 7; i++) {
         const d = addDays(mon, i), os = all.filter(o => o.date === d), hol = S.terms.length && !inTerms(d);
         h += `<p class="daylbl${d === t ? ' today' : ''}">${DAY_LONG[i]} ${+d.slice(8)} ${MON_SHORT[+d.slice(5, 7) - 1]}${d === t ? ' · today' : ''}${hol ? ' · holidays' : ''}</p>${os.length ? os.map(o => sessRow(o)).join('') : '<p class="fine" style="margin:0 0 4px">No classes</p>'}`;
@@ -44,6 +44,7 @@ VIEWS.calendar = {
     today: () => go(`#/calendar/${today()}`),
     new: () => openClassEditor(null, { date: validDate(UI.param) && UI.param >= today() ? UI.param : today() }),
     addday: () => addOnDay(validDate(UI.param) ? UI.param : today()),
+    pausecls: () => openPause({ date: validDate(UI.param) ? UI.param : today() }),
   }),
   after(view) {
     const segClick = e => { const b = e.target.closest('[data-seg="cmode"]'); if (b) { S.prefs.cal = b.dataset.v; save(); render(); } };

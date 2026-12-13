@@ -29,6 +29,7 @@ VIEWS.today = {
       const nx = occurrences(addDays(t, 1), addDays(t, 60))[0];
       h += `<div class="card flat"><p style="margin:0">No classes today.${nx ? ` Next: <b>${esc(nx.c.name)}</b>, ${relDay(nx.date).toLowerCase() === 'tomorrow' ? 'tomorrow' : fmtDate(nx.date, { long: true })} at ${fmtTime(nx.time)}.` : ''}</p></div>`;
     }
+    h += pausedToday();
     const soon = occurrences(addDays(t, 1), addDays(t, 6));
     const due = typeof briefsDue === 'function' ? briefsDue(t) : [];
     if (due.length) {

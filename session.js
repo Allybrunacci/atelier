@@ -14,6 +14,7 @@ function openSession(key) {
     const head = `<div class="band" style="--c:${c.color}"></div>${sheetHead(esc(c.name), `${fmtDate(o.date, { long: true })} · ${fmtSpan(o.time, o.mins)}${c.place ? ` · ${esc(c.place)}` : ''}`)}`;
     let b = '';
     if (o.cancelled) b += `<div class="callout warn">${icon('cancel')}<div><p><b>This class is cancelled.</b> It isn’t counted on the calendar or in your earnings.</p><button type="button" class="btn sm" data-act="uncancel">Restore it</button></div></div>`;
+    else if (o.paused) { const p = pauseAt(c, o.orig); b += `<div class="callout pause">${icon('pause')}<div><p><b>This date is in a pause</b>${p ? `, ${pauseBack(p)}` : ''}. It isn’t on the calendar or in your earnings unless you tick it as taught.</p>${p ? `<button type="button" class="btn sm" data-act="pedit" data-id="${esc(p.id)}">Change the pause</button>` : ''}</div></div>`; }
     else if (o.moved) b += `<p class="fine">${icon('move', 'sm')} Moved from ${fmtDate(o.orig, { long: true })} at ${fmtTime(versionAt(c, o.orig) ? versionAt(c, o.orig).time : c.time)}.</p>`;
     else if (o.extra) b += `<p class="fine">${icon('plus', 'sm')} An extra class, outside the usual pattern.</p>`;
 
@@ -68,7 +69,7 @@ function openSession(key) {
     if (!o.cancelled) {
       b += `<h3>This date</h3>${moving ? `<div class="two"><label class="field"><span class="f-l">New date</span><input type="date" name="mdate" value="${o.date}"></label><label class="field"><span class="f-l">Start time</span><input type="time" name="mtime" value="${o.time}"></label></div>
         <div class="btn-row" style="margin-top:0"><button type="button" class="btn primary" data-act="moveok">Move it</button><button type="button" class="btn ghost" data-act="movecancel">Keep as is</button>${o.moved ? '<button type="button" class="btn ghost" data-act="unmove">Put it back</button>' : ''}</div>`
-        : `<div class="btn-row" style="margin-top:0"><button type="button" class="btn" data-act="move">${icon('move')} Move</button>${o.extra ? `<button type="button" class="btn" data-act="unextra">${icon('trash')} Remove extra class</button>` : `<button type="button" class="btn" data-act="cancel">${icon('cancel')} Cancel this date</button>`}<button type="button" class="btn ghost" data-act="editclass">${icon('edit')} Edit class</button></div>`}`;
+        : `<div class="btn-row" style="margin-top:0"><button type="button" class="btn" data-act="move">${icon('move')} Move</button>${o.extra ? `<button type="button" class="btn" data-act="unextra">${icon('trash')} Remove extra class</button>` : `<button type="button" class="btn" data-act="cancel">${icon('cancel')} Cancel this date</button>`}${o.extra || o.paused || o.moved ? '' : `<button type="button" class="btn" data-act="pausehere">${icon('pause')} Pause from here</button>`}<button type="button" class="btn ghost" data-act="editclass">${icon('edit')} Edit class</button></div>`}`;
     }
     const foot = o.cancelled ? '<button type="button" class="btn big" data-close>Close</button>'
       : done ? `<button type="button" class="btn big ok" data-act="done" aria-pressed="true">${icon('check')} Taught · ${money(payOf(o))}</button>`
@@ -163,6 +164,8 @@ function openSession(key) {
       toast(`${icon('trash')} Extra class removed`, { undo: () => { c.extra[d] = t; if (s) S.sessions[key] = s; save(); render(); } });
     },
     editclass: () => openClassEditor(o.c),
+    pausehere: () => openPause({ cid: o.c.id, from: o.date, onSaved: () => { if (!sh.closed) sh.close(); } }),
+    pedit: a => openPause({ edit: { cid: o.c.id, id: a.dataset.id } }),
     brief: () => openSessionBrief(key, { onClose: () => { redraw(); render(); }, onUndo: redraw }),
   });
   const sh = openSheet(tpl(), {

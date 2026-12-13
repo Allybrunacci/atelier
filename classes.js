@@ -22,10 +22,17 @@ VIEWS.classes = {
   },
 };
 function classCard(c) {
-  const nx = nextOcc(c);
+  const nx = nextOcc(c), t = today(), pz = pauseNowOrNext(c, t), now = pz && pz.from <= t, pill = `<span class="pill pause">${icon('pause', 'sm')} Paused</span>`;
+  let next, soon = '';
+  if (now) next = `${pill} ${nx ? `Back ${relDay(nx.date) === 'Tomorrow' ? 'tomorrow' : fmtDate(nx.date)}, ${fmtTime(nx.time)}` : 'Until you restart it'}`;
+  else if (!nx && pz && !pz.to) next = `${pill} From ${fmtDate(pz.from)} until you restart it`;
+  else {
+    next = nx ? `Next: ${relDay(nx.date)}, ${fmtTime(nx.time)}${nx.s && nx.s.topic ? ` · ${esc(nx.s.topic)}` : ''}` : 'No more classes scheduled';
+    if (pz && daysBetween(t, pz.from) <= 42) soon = `<span class="meta" style="display:block;margin-top:2px">${icon('pause', 'sm')} Pause from ${fmtDate(pz.from)}, ${pauseBack(pz)}</span>`;
+  }
   return `<a class="card cls-card" href="#/class/${c.id}" style="--c:${c.color}"><span class="sbar"></span><span class="in">
     <h3>${esc(c.name)}</h3><span class="meta">${kindLabel(c)} · ${repeatText(c, true)}, ${fmtTime(c.time)} · ${payText(c)}</span>
-    <span class="next" style="display:block">${nx ? `Next: ${relDay(nx.date)}, ${fmtTime(nx.time)}${nx.s && nx.s.topic ? ` · ${esc(nx.s.topic)}` : ''}` : 'No more classes scheduled'}</span></span></a>`;
+    <span class="next" style="display:block">${next}</span>${soon}</span></a>`;
 }
 
 /* ---------- one class ---------- */
@@ -44,8 +51,9 @@ VIEWS.class = {
     const t = today(), nx = c.archived ? null : nextOcc(c), term = currentTerm();
     let h = `<div class="class-band" style="--c:${c.color}"></div><p class="facts"><span>${icon('money')}${payText(c)}</span>${c.place ? `<span>${icon('pin')}${esc(c.place)}</span>` : ''}${c.archived ? `<span>${icon('archive')}Archived</span>` : ''}</p>`;
     if (c.note) h += `<p class="lead">${esc(c.note)}</p>`;
+    if (!c.archived) h += livePauses(c).map(p => pauseCallout(c, p)).join('');
     if (nx) h += `<p class="daylbl">Next class</p>${sessRow(nx, { date: true })}`;
-    if (!c.archived) h += `<div class="btn-row"><button type="button" class="btn sm" data-act="extra">${icon('plus', 'sm')} Add an extra class</button><a class="btn sm ghost" href="#/plan/new/${c.id}">${icon('plan', 'sm')} Plan a term</a></div>`;
+    if (!c.archived) h += `<div class="btn-row"><button type="button" class="btn sm" data-act="extra">${icon('plus', 'sm')} Add an extra class</button><button type="button" class="btn sm" data-act="pause">${icon('pause', 'sm')} Pause for a break</button><a class="btn sm ghost" href="#/plan/new/${c.id}">${icon('plan', 'sm')} Plan a term</a></div>`;
     const tabs = [['history', 'History'], ['art', 'Artworks'], ...(c.kind === 'group' ? [['students', 'Students']] : []), ['money', 'Earnings']];
     h += `<div style="margin:24px 0 16px">${seg('ctab', tabs, CLS.tab)}</div>`;
 
@@ -53,10 +61,13 @@ VIEWS.class = {
       const ups = upcoming(c, 4).filter(o => !nx || o.key !== nx.key);
       if (ups.length) h += `<p class="daylbl">Coming up</p>${ups.map(o => sessRow(o, { date: true })).join('')}`;
       const past = occurrences(firstDate(c), addDays(t, 0), c.id, true).filter(o => o.date < t || (o.s && o.s.done)).reverse();
-      if (!past.length) h += `<p class="fine" style="margin-top:16px">Past classes will show here with their references, artworks and notes.</p>`;
+      // Breaks that have started show in the history too, where they began.
+      const marks = (c.pauses || []).filter(p => p.from < t).map(p => ({ pz: p, date: p.from }));
+      const items = past.concat(marks).sort((a, b) => b.date.localeCompare(a.date) || (a.pz ? 1 : 0) - (b.pz ? 1 : 0));
+      if (!items.length) h += `<p class="fine" style="margin-top:16px">Past classes will show here with their references, artworks and notes.</p>`;
       else {
-        h += `<p class="daylbl">Past classes</p><div class="card timeline">${past.slice(0, CLS.more).map(o => tlItem(o)).join('')}</div>`;
-        if (past.length > CLS.more) h += `<div class="btn-row"><button type="button" class="btn block" data-act="moretl">Show earlier classes (${past.length - CLS.more})</button></div>`;
+        h += `<p class="daylbl">Past classes</p><div class="card timeline">${items.slice(0, CLS.more).map(o => (o.pz ? pauseMark(o.pz) : tlItem(o))).join('')}</div>`;
+        if (items.length > CLS.more) h += `<div class="btn-row"><button type="button" class="btn block" data-act="moretl">Show earlier classes (${items.length - CLS.more})</button></div>`;
       }
     } else if (CLS.tab === 'art') {
       const all = classArt(c), sts = c.kind === 'group' ? c.students.filter(st => all.some(a => a.who === st.id)) : [];
@@ -86,6 +97,9 @@ VIEWS.class = {
   act: Object.assign({}, SESS_ACTS, {
     edit: () => openClassEditor(S.classes[UI.param]),
     extra: () => openExtra(S.classes[UI.param]),
+    pause: () => openPause({ cid: UI.param }),
+    pedit: a => openPause({ edit: { cid: UI.param, id: a.dataset.id } }),
+    prestart: () => restartClass(S.classes[UI.param]),
     who: a => { CLS.who = a.dataset.id; render(); },
     moretl: () => { CLS.more += 20; render(); },
   }),
@@ -142,7 +156,7 @@ const LENGTHS = [30, 45, 60, 90, 120];
 function draftCount(d, from, to) {
   const v = versions(d).pop(), end = seriesEnd(v);
   let n = 0;
-  for (let x = from; x <= to && (!end || x <= end); x = addDays(x, 1)) if (ruleHits(v, x) && !d.skip[x]) n++;
+  for (let x = from; x <= to && (!end || x <= end); x = addDays(x, 1)) if (ruleHits(v, x) && !d.skip[x] && !pausedOn(d, x)) n++;
   return n + Object.keys(d.extra).filter(x => x >= from && x <= to).length;
 }
 const schedSig = c => JSON.stringify([c.start, c.time, c.mins, c.rep, !!c.termsOnly]);
@@ -337,11 +351,13 @@ function openClassEditor(c, opts = {}) {
   return sh;
 }
 // After a schedule change, planned lessons on dates the class no longer runs move to its next free dates, in order.
+// Lessons on days a pause takes off stay where they are, if the class still runs on that day.
 function rekeyAfterChange(c, from) {
   const recs = Object.entries(S.sessions).filter(([k, s]) => s.c === c.id && !s.done && s.d >= from && !k.includes('@x'));
   if (!recs.length) return;
   const occs = occurrences(from, addDays(from, 400), c.id).filter(o => !o.extra), valid = new Set(occs.map(o => o.key));
-  const orphans = recs.filter(([k]) => !valid.has(k)).sort((a, b) => a[1].d.localeCompare(b[1].d));
+  const keepPaused = k => { const d = k.slice(k.lastIndexOf('@') + 1); return !!pauseAt(c, d) && runsOn(c, d); };
+  const orphans = recs.filter(([k]) => !valid.has(k) && !keepPaused(k)).sort((a, b) => a[1].d.localeCompare(b[1].d));
   const free = occs.filter(o => !S.sessions[o.key]);
   orphans.forEach(([k, s], i) => { const o = free[i]; if (!o) return; delete S.sessions[k]; s.d = o.date; s.t = o.time; S.sessions[o.key] = s; });
 }

@@ -7,6 +7,10 @@ const LEVELS = ['', 'Beginner', 'Some experience', 'Confident'];
 
 function sessRow(o, opts = {}) {
   const k = esc(o.key), when = opts.date ? `${relDay(o.date)} · ` : '';
+  if (o.paused) {
+    const p = pauseAt(o.c, o.orig);
+    return `<div class="srow paused" style="--c:${o.c.color}"><a class="s-main" href="#/class/${o.c.id}"><span class="sbar"></span><span class="s-txt"><b>${esc(o.c.name)}</b><small>${when}Paused${p ? `, ${pauseBack(p)}` : ''}</small></span>${icon('pause', 'go')}</a></div>`;
+  }
   if (o.cancelled) {
     return `<div class="srow cancelled" style="--c:${o.c.color}"><button type="button" class="s-main" data-act="open" data-key="${k}"><span class="sbar"></span><span class="s-txt"><b>${esc(o.c.name)}</b><small>${when}Cancelled${o.moved ? '' : ` · was ${fmtTime(o.time)}`}</small></span></button><button type="button" class="btn sm ghost restore" data-act="restore" data-key="${k}">Restore</button></div>`;
   }
